@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH gone AS (DELETE FROM member WHERE project_id = $1 AND user_id = $2),\n              stars AS (DELETE FROM issue_star s USING issue i\n                        WHERE i.id = s.issue_id AND i.project_id = $1 AND s.user_id = $2),\n              notes AS (DELETE FROM memory mem\n                        WHERE mem.project_id = $1 AND mem.author_id = $2 AND mem.scope = 'private')\n         DELETE FROM issue_activity a USING issue i\n         WHERE i.id = a.issue_id AND i.project_id = $1 AND a.user_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "38e4799302f63aad78448f6bfa977fbc20edfdc36794ad4de3244c130d6f3aeb"
+}

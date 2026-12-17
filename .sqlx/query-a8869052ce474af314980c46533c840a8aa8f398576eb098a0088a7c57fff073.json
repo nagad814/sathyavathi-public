@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM memory WHERE author_id = $1 AND scope = 'private'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a8869052ce474af314980c46533c840a8aa8f398576eb098a0088a7c57fff073"
+}

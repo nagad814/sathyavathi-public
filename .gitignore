@@ -1,0 +1,23 @@
+/target
+/dist
+/data
+.env
+.DS_Store
+# Raw clean-room captures never enter the repository.
+/research
+# Project agents are versioned; personal settings are not.
+!/.claude/
+!/.claude/CLAUDE.md
+/.claude/settings.local.json
+
+# Lagune
+/.lagune/templates/
+/.lagune/hooks/
+/.lagune/proofs/
+/.lagune/specializations.md
+/.lagune/skills/*
+/**/lagune.*
+/**/lagune/
+
+# Railway IaC SDK
+.railway/node_modules/

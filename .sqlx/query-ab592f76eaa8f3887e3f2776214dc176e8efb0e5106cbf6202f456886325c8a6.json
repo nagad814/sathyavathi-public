@@ -1,0 +1,169 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT m.id AS \"id!\", m.kind AS \"kind: MemoryKind\", m.scope AS \"scope: MemoryScope\",\n                  m.text AS \"text!\", m.issue_id, p.key || '-' || i.number AS \"issue_key?\",\n                  i.summary AS \"issue_summary?\", m.pinned AS \"pinned!\", m.author_id AS \"author_id!\",\n                  a.display_name AS \"author_name!\", m.created_at AS \"created_at!\",\n                  m.updated_at AS \"updated_at!\", m.retired_at AS \"retired_at?\"\n           FROM memory m\n           JOIN app_user a ON a.id = m.author_id\n           LEFT JOIN issue i ON i.id = m.issue_id AND i.project_id = m.project_id\n           LEFT JOIN project p ON p.id = i.project_id\n           WHERE m.id = $3 AND m.project_id = $1\n             AND (m.scope = 'project' OR m.author_id = $2)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: MemoryKind",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "scope: MemoryScope",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "scope"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "text!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "text"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "issue_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "issue_id"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "issue_key?",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "issue_summary?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "issue",
+            "name": "summary"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "pinned!",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "pinned"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "author_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "author_id"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "author_name!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "app_user",
+            "name": "display_name"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "created_at!",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "updated_at!",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "updated_at"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "retired_at?",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "retired_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      null,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "ab592f76eaa8f3887e3f2776214dc176e8efb0e5106cbf6202f456886325c8a6"
+}

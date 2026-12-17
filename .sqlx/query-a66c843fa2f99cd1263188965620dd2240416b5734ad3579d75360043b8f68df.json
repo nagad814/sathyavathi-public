@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM memory m\n          WHERE m.id = $3 AND m.project_id = $1\n            AND (m.scope = 'project' OR m.author_id = $2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a66c843fa2f99cd1263188965620dd2240416b5734ad3579d75360043b8f68df"
+}

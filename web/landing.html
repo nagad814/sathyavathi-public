@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sathyavathi — open-source agile boards, backlog and sprints</title>
+    <meta
+      name="description"
+      content="Sathyavathi is a free, open-source agile tracker with no limit on people or projects: Scrum and Kanban boards, backlog and sprints, measured on 5,000 issues. Start online in minutes or self-host it in one command, with a CLI and an MCP server for AI agents."
+    />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/brand/favicon-32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/brand/favicon-16.png"
+    />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link
+      rel="preload"
+      as="image"
+      href="/src/app/landing/images/board-1500.webp"
+      imagesrcset="/src/app/landing/images/board-640.webp 640w, /src/app/landing/images/board-1000.webp 1000w, /src/app/landing/images/board-1250.webp 1250w, /src/app/landing/images/board-1500.webp 1500w"
+      imagesizes="(min-width: 1280px) 1216px, calc(100vw - 48px)"
+      fetchpriority="high"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sathyavathi" />
+    <meta
+      property="og:title"
+      content="Sathyavathi — agile planning that keeps up with your team"
+    />
+    <meta
+      property="og:description"
+      content="Free for every team, with no limit on people or projects. Scrum and Kanban boards, backlog and sprints, measured on 5,000 issues. Open source: self-host it in one command."
+    />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/brand/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="The Sathyavathi logo, a lowercase s made of task cards, next to the tagline"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Sathyavathi — agile planning that keeps up with your team"
+    />
+    <meta
+      name="twitter:description"
+      content="Free for every team, with no limit on people or projects. Scrum and Kanban boards, backlog and sprints, measured on 5,000 issues. Open source: self-host it in one command."
+    />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/brand/og.png" />
+    <link rel="stylesheet" href="/src/app/styles/landing.css" />
+    <script type="module" src="/src/app/landing/landing.ts"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container-page flex h-16 items-center justify-between gap-2">
+        <a href="/about" class="lockup" aria-label="Sathyavathi home">
+          <img src="/brand/mark.svg" alt="" width="28" height="28" />
+          <span>Sathyavathi</span>
+        </a>
+        <nav aria-label="Main" class="flex items-center gap-1">
+          <a href="#features" class="btn btn-ghost max-md:hidden">Features</a>
+          <a href="#ai" class="btn btn-ghost max-md:hidden">AI</a>
+          <a href="#self-host" class="btn btn-ghost max-md:hidden">Self-host</a>
+          <a href="#pricing" class="btn btn-ghost max-md:hidden">Pricing</a>
+          <a href="#faq" class="btn btn-ghost max-md:hidden">FAQ</a>
+          <a
+            href="https://github.com/nagad814/sathyavathi-public"
+            class="btn btn-ghost max-md:hidden"
+            >GitHub</a
+          >
+          <a href="/login" class="btn btn-ghost">Sign in</a>
+          <a href="/login" class="btn btn-primary">Sign in</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section aria-labelledby="hero-title" class="hero">
+        <div class="container-page pt-14 text-center sm:pt-24">
+          <img
+            src="/src/app/landing/images/icon-192.webp"
+            srcset="
+              /src/app/landing/images/icon-96.webp   96w,
+              /src/app/landing/images/icon-192.webp 192w
+            "
+            sizes="(min-width: 640px) 88px, 80px"
+            alt=""
+            width="88"
+            height="88"
+            class="mx-auto size-20 rounded-[22px] shadow-lg sm:size-22"
+          />
+          <h1 id="hero-title" class="hero-title">
+            Agile planning that keeps&nbsp;up with your&nbsp;team.
+          </h1>
+          <p class="hero-lead">
+            Scrum and Kanban boards, a backlog and sprints for startups, tech
+            teams, solo founders, students and universities. Free for every
+            team, with no limit on people or projects.
+          </p>
+          <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <a href="/login" class="btn btn-primary btn-lg">Sign in</a>
+            <a
+              href="https://github.com/nagad814/sathyavathi-public"
+              class="btn btn-github btn-lg"
+            >
+              <svg class="icon-fill" viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
+                />
+              </svg>
+              Star on GitHub
+              <svg class="icon star" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"
+                />
+              </svg>
+            </a>
+          </div>
+          <ul class="proof" aria-label="Project facts">
+            <li>AGPL-3.0</li>
+            <li>MCP for AI agents</li>
+            <li>Self-host in one command</li>
+            <li>6.7 ms p95 board</li>
+          </ul>
+        </div>
+        <div class="container-wide mt-14 sm:mt-20">
+          <div class="frame">
+            <img
+              src="/src/app/landing/images/board-1500.webp"
+              srcset="
+                /src/app/landing/images/board-640.webp   640w,
+                /src/app/landing/images/board-1000.webp 1000w,
+                /src/app/landing/images/board-1250.webp 1250w,
+                /src/app/landing/images/board-1500.webp 1500w
+              "
+              sizes="(min-width: 1280px) 1216px, calc(100vw - 48px)"
+              width="1500"
+              height="900"
+              fetchpriority="high"
+              alt="A Scrum board in Sathyavathi: the active sprint with To Do, In Progress, In Review and Done columns of issue cards"
+            />
+          </div>
+        </div>
+      </section>
+
+      <div id="features">
+        <section aria-labelledby="board-title" class="feature">
+          <div class="feature-text">
+            <p class="eyebrow">Boards</p>
+            <h2 id="board-title" class="section-title">
+              Drag a card, or never touch the mouse.
+            </h2>
+            <p class="section-lead">
+              A Scrum board follows the running sprint. A Kanban board follows
+              the flow. Every drag has a keyboard twin.
+            </p>
+            <ul class="checks">
+              <li>
+                Drag and drop across and within columns, or the “Move to…” menu
+              </li>
+              <li>
+                Columns that hold several statuses, with WIP limits that warn
+              </li>
+              <li>Kanban tidies away done work after the days you choose</li>
+              <li>On a phone, the board shows one column at a time</li>
+            </ul>
+          </div>
+          <div class="frame">
+            <img
+              src="/src/app/landing/images/board-columns-1196.webp"
+              srcset="
+                /src/app/landing/images/board-columns-640.webp   640w,
+                /src/app/landing/images/board-columns-1000.webp 1000w,
+                /src/app/landing/images/board-columns-1196.webp 1196w
+              "
+              sizes="(min-width: 1152px) 624px, (min-width: 1024px) 55vw, calc(100vw - 48px)"
+              width="1196"
+              height="532"
+              loading="lazy"
+              decoding="async"
+              alt="Board columns up close: issue cards with keys, points, priority and assignee"
+            />
+          </div>
+        </section>
+
+        <section aria-labelledby="backlog-title" class="feature feature-flip">
+          <div class="feature-text">
+            <p class="eyebrow">Backlog and sprints</p>
+            <h2 id="backlog-title" class="section-title">
+              Plan the sprint where the work already is.
+            </h2>
+            <p class="section-lead">
+              Sprints and the backlog live in one list. Pull issues in, size
+              them and start the sprint. When it closes, unfinished work goes
+              where you choose.
+            </p>
+            <ul class="checks">
+              <li>Drag issues between sprint sections and the backlog</li>
+              <li>Edit summary, points and assignee right in the row</li>
+              <li>
+                Unfinished work goes to the backlog, the next sprint or a new
+                one
+              </li>
+              <li>An epic panel to group and filter work</li>
+            </ul>
+          </div>
+          <div class="frame">
+            <img
+              src="/src/app/landing/images/backlog-1500.webp"
+              srcset="
+                /src/app/landing/images/backlog-640.webp   640w,
+                /src/app/landing/images/backlog-1000.webp 1000w,
+                /src/app/landing/images/backlog-1500.webp 1500w
+              "
+              sizes="(min-width: 1152px) 624px, (min-width: 1024px) 55vw, calc(100vw - 48px)"
+              width="1500"
+              height="900"
+              loading="lazy"
+              decoding="async"
+              alt="The backlog: sprint sections above the backlog, with the epic panel"
+            />
+          </div>
+        </section>
+
+        <section aria-labelledby="issue-title" class="feature">
+          <div class="feature-text">
+            <p class="eyebrow">Issues</p>
+            <h2 id="issue-title" class="section-title">
+              Every detail one click from the board.
+            </h2>
+            <p class="section-lead">
+              Open an issue over the board, edit a field in place, and go back
+              where you were. Filters live in the URL, so every view is a link.
+            </p>
+            <ul class="checks">
+              <li>Epics, stories, tasks, bugs and subtasks</li>
+              <li>Comments, labels, points, priority and parent</li>
+              <li>
+                Filters by assignee, type, label and epic, plus project search
+              </li>
+              <li>
+                Shortcuts: <kbd>c</kbd> creates, <kbd>j</kbd> /
+                <kbd>k</kbd> move, <kbd>?</kbd> lists the rest
+              </li>
+            </ul>
+          </div>
+          <div class="frame">
+            <img
+              src="/src/app/landing/images/issue-1500.webp"
+              srcset="
+                /src/app/landing/images/issue-640.webp   640w,
+                /src/app/landing/images/issue-1000.webp 1000w,
+                /src/app/landing/images/issue-1500.webp 1500w
+              "
+              sizes="(min-width: 1152px) 624px, (min-width: 1024px) 55vw, calc(100vw - 48px)"
+              width="1500"
+              height="900"
+              loading="lazy"
+              decoding="async"
+              alt="An issue open in a dialog over the board"
+            />
+          </div>
+        </section>
+
+        <section aria-labelledby="import-title" class="feature feature-flip">
+          <div class="feature-text">
+            <p class="eyebrow">Import</p>
+            <h2 id="import-title" class="section-title">
+              Bring your work from your current tracker.
+            </h2>
+            <p class="section-lead">
+              Upload a Jira or Linear CSV export. Check how statuses, people,
+              sprints and issue types map before anything is written, then
+              import in one click.
+            </p>
+            <ul class="checks">
+              <li>
+                Summary, description, status, assignee, labels, points and
+                parents come across
+              </li>
+              <li>People are matched to members by email</li>
+              <li>
+                Running the same file again skips what it already imported
+              </li>
+            </ul>
+          </div>
+          <div class="frame">
+            <img
+              src="/src/app/landing/images/import-1500.webp"
+              srcset="
+                /src/app/landing/images/import-640.webp   640w,
+                /src/app/landing/images/import-1000.webp 1000w,
+                /src/app/landing/images/import-1500.webp 1500w
+              "
+              sizes="(min-width: 1152px) 624px, (min-width: 1024px) 55vw, calc(100vw - 48px)"
+              width="1500"
+              height="900"
+              loading="lazy"
+              decoding="async"
+              alt="The import review: how a CSV export maps onto the project before importing"
+            />
+          </div>
+        </section>
+
+        <section
+          id="ai"
+          aria-labelledby="ai-title"
+          class="feature feature-flip"
+        >
+          <div class="feature-text min-w-0">
+            <p class="eyebrow">AI agents</p>
+            <h2 id="ai-title" class="section-title">
+              Give an AI agent the keys to your board.
+            </h2>
+            <p class="section-lead">
+              Connect an AI assistant over MCP with an API token. It gets 38
+              tools to create and move issues, plan sprints and comment, with
+              exactly your permissions.
+            </p>
+            <ol class="checks">
+              <li>Create an API token from your account menu.</li>
+              <li>Add Sathyavathi to your AI assistant, with that token.</li>
+              <li>Ask for what you need. It sees the boards you see.</li>
+            </ol>
+            <ul class="clients" aria-label="MCP clients">
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  class="text-[#D97757]"
+                >
+                  <path
+                    d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"
+                  />
+                </svg>
+                Claude
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"
+                  />
+                </svg>
+                ChatGPT and Codex
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M23.922 16.997C23.061 18.492 18.063 22.02 12 22.02 5.937 22.02.939 18.492.078 16.997A.641.641 0 0 1 0 16.741v-2.869a.883.883 0 0 1 .053-.22c.372-.935 1.347-2.292 2.605-2.656.167-.429.414-1.055.644-1.517a10.098 10.098 0 0 1-.052-1.086c0-1.331.282-2.499 1.132-3.368.397-.406.89-.717 1.474-.952C7.255 2.937 9.248 1.98 11.978 1.98c2.731 0 4.767.957 6.166 2.093.584.235 1.077.546 1.474.952.85.869 1.132 2.037 1.132 3.368 0 .368-.014.733-.052 1.086.23.462.477 1.088.644 1.517 1.258.364 2.233 1.721 2.605 2.656a.841.841 0 0 1 .053.22v2.869a.641.641 0 0 1-.078.256Zm-11.75-5.992h-.344a4.359 4.359 0 0 1-.355.508c-.77.947-1.918 1.492-3.508 1.492-1.725 0-2.989-.359-3.782-1.259a2.137 2.137 0 0 1-.085-.104L4 11.746v6.585c1.435.779 4.514 2.179 8 2.179 3.486 0 6.565-1.4 8-2.179v-6.585l-.098-.104s-.033.045-.085.104c-.793.9-2.057 1.259-3.782 1.259-1.59 0-2.738-.545-3.508-1.492a4.359 4.359 0 0 1-.355-.508Zm2.328 3.25c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm-5 0c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm3.313-6.185c.136 1.057.403 1.913.878 2.497.442.544 1.134.938 2.344.938 1.573 0 2.292-.337 2.657-.751.384-.435.558-1.15.558-2.361 0-1.14-.243-1.847-.705-2.319-.477-.488-1.319-.862-2.824-1.025-1.487-.161-2.192.138-2.533.529-.269.307-.437.808-.438 1.578v.021c0 .265.021.562.063.893Zm-1.626 0c.042-.331.063-.628.063-.894v-.02c-.001-.77-.169-1.271-.438-1.578-.341-.391-1.046-.69-2.533-.529-1.505.163-2.347.537-2.824 1.025-.462.472-.705 1.179-.705 2.319 0 1.211.175 1.926.558 2.361.365.414 1.084.751 2.657.751 1.21 0 1.902-.394 2.344-.938.475-.584.742-1.44.878-2.497Z"
+                  />
+                </svg>
+                GitHub Copilot
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"
+                  />
+                </svg>
+                Cursor
+              </li>
+            </ul>
+            <p class="mt-4 text-muted-foreground">
+              Works with Claude, ChatGPT and Codex, GitHub Copilot, Cursor, or
+              any other MCP client.
+            </p>
+            <a
+              class="btn btn-outline mt-6"
+              href="https://github.com/nagad814/sathyavathi-public/blob/main/docs/mcp.md"
+              >View setup guide</a
+            >
+          </div>
+          <div
+            class="card"
+            role="group"
+            aria-label="Example conversation with an AI assistant connected to Sathyavathi"
+          >
+            <ol class="grid gap-6">
+              <li class="grid gap-2">
+                <p>
+                  <strong>You:</strong> Move WEB-12 to Done and add a comment
+                  that QA signed off.
+                </p>
+                <p>
+                  <strong>Assistant:</strong> Done — I moved WEB-12 to Done and
+                  added your comment: "QA signed off."
+                </p>
+              </li>
+              <li class="grid gap-2">
+                <p>
+                  <strong>You:</strong> Create a subtask under WEB-12 for the
+                  changelog entry, and put it in the next sprint.
+                </p>
+                <p>
+                  <strong>Assistant:</strong> Created WEB-15, a subtask of
+                  WEB-12, "Write the changelog entry," and planned it into
+                  Sprint 4.
+                </p>
+              </li>
+              <li class="grid gap-2">
+                <p>
+                  <strong>You:</strong> What's left on the board for Sprint 4?
+                </p>
+                <p>
+                  <strong>Assistant:</strong> 7 cards: 2 in To Do, 3 in In
+                  Progress, 2 in Done. WEB-15 is in To Do.
+                </p>
+              </li>
+            </ol>
+          </div>
+          <div class="feature-wide">
+            <p class="text-center text-muted-foreground">
+              Prefer a terminal? The same API drives the
+              <code>santi</code> command line, scriptable end to end.
+            </p>
+            <pre
+              class="terminal mt-4 text-left"
+              aria-label="Example Sathyavathi commands"
+            ><code><span class="line" style="--n: 41"><span class="prompt">$</span> santi login --url http://localhost:8080</span>
+<span class="line" style="--n: 58"><span class="prompt">$</span> santi issues create WEB --summary "Fix login" --type bug</span>
+<span class="line" style="--n: 49"><span class="prompt">$</span> santi issues move WEB-12 --status "In Progress"</span>
+<span class="line" style="--n: 27"><span class="prompt">$</span> santi sprints start WEB 3</span>
+
+<span class="comment"># give an agent your boards</span>
+<span class="line" style="--n: 62"><span class="prompt">$</span> claude mcp add santi --env SANTI_URL=http://localhost:8080 \</span>
+<span class="line" style="--n: 42">    --env SANTI_TOKEN=santi_… -- santi mcp</span></code></pre>
+          </div>
+        </section>
+      </div>
+
+      <section aria-labelledby="perf-title" class="band">
+        <div class="container-page py-20 sm:py-28">
+          <p class="eyebrow text-center">Performance</p>
+          <h2 id="perf-title" class="section-title text-center">
+            Built in Rust, fast at any scale.
+          </h2>
+          <p class="section-lead mx-auto text-center">
+            Sathyavathi's server is Rust: axum and sqlx talking straight to
+            PostgreSQL. Measured on 5,000 issues, 50 people and 20 sprints, the
+            Scrum board answers in 6.7&nbsp;ms and the backlog in 18.9&nbsp;ms,
+            both p95. CI counts the SQL statements of every hot request and
+            fails the build if the count grows, so a new feature cannot quietly
+            add a query as the backlog scales.
+          </p>
+          <dl class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div class="stat-tile">
+              <dt>Scrum board, p95</dt>
+              <dd>6.7 ms</dd>
+            </div>
+            <div class="stat-tile">
+              <dt>Backlog of 1,243 issues, p95</dt>
+              <dd>18.9 ms</dd>
+            </div>
+            <div class="stat-tile">
+              <dt>Issue detail, p95</dt>
+              <dd>1.7 ms</dd>
+            </div>
+            <div class="stat-tile">
+              <dt>JavaScript, first visit</dt>
+              <dd>&lt; 170 KB</dd>
+            </div>
+          </dl>
+          <ul class="mt-4 grid gap-4 md:grid-cols-3">
+            <li class="card">
+              <h3 class="card-title">Rust server</h3>
+              <p class="card-text">
+                axum and sqlx talk straight to PostgreSQL, compiled ahead of
+                time.
+              </p>
+            </li>
+            <li class="card">
+              <h3 class="card-title">Fixed SQL per request</h3>
+              <p class="card-text">
+                Every hot endpoint has a pinned statement budget — board 4,
+                issue 2, move 9 — and CI fails the build if it grows.
+              </p>
+            </li>
+            <li class="card">
+              <h3 class="card-title">Small JS per route</h3>
+              <p class="card-text">
+                Each route ships under 170 KB of JavaScript on first visit,
+                checked in CI.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section
+        id="self-host"
+        aria-labelledby="self-host-title"
+        class="container-page py-20 sm:py-28"
+      >
+        <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p class="eyebrow">Self-host</p>
+            <h2 id="self-host-title" class="section-title">
+              Run it yourself in one command.
+            </h2>
+            <p class="section-lead">
+              One container image and PostgreSQL. Migrations run on start, and
+              your data stays on your machine.
+            </p>
+            <ul class="checks">
+              <li>
+                Docker Compose locally, or a guide for hosting it for your team
+              </li>
+              <li>HTTPS through the reverse proxy you already use</li>
+              <li>No telemetry, no seats to count</li>
+            </ul>
+          </div>
+          <div class="terminal-card">
+            <div class="terminal-bar">
+              <span>Terminal</span>
+              <button
+                type="button"
+                class="copy"
+                aria-live="polite"
+                data-copy="git clone https://github.com/nagad814/sathyavathi-public.git &amp;&amp; cd sathyavathi &amp;&amp; docker compose up -d"
+              >
+                Copy
+              </button>
+            </div>
+            <pre
+              class="terminal rounded-t-none"
+              style="--cycle: 7.5"
+              aria-label="Commands to run Sathyavathi with Docker"
+            ><code><span class="line" style="--n: 51"><span class="prompt">$</span> git clone https://github.com/nagad814/sathyavathi-public.git</span>
+<span class="line" style="--n: 10"><span class="prompt">$</span> cd sathyavathi</span>
+<span class="line" style="--n: 22"><span class="prompt">$</span> docker compose up -d</span>
+<span class="comment"># open http://localhost:8080</span></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" aria-labelledby="pricing-title" class="band">
+        <div class="container-page py-20 sm:py-28">
+          <p class="eyebrow text-center">Pricing</p>
+          <h2 id="pricing-title" class="section-title text-center">
+            Free for every team. Paid for scale.
+          </h2>
+          <p class="section-lead mx-auto text-center">
+            No limit on people or projects, on any plan. Run Sathyavathi on your
+            own server, or let us host it.
+          </p>
+          <ul class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <li class="card border-primary ring-1 ring-primary/30">
+              <span class="badge">Free forever · open source</span>
+              <h3 class="card-title">Self-host</h3>
+              <p>
+                <span
+                  class="text-2xl font-bold tracking-tight whitespace-nowrap tabular-nums sm:text-4xl"
+                  >US$ 0</span
+                >
+              </p>
+              <p class="card-text">
+                Run Sathyavathi on your own server, every feature included.
+              </p>
+              <ul class="checks mb-6">
+                <li>No limit on people or projects</li>
+                <li>One command with Docker Compose</li>
+                <li>Your data stays on your server</li>
+                <li>No telemetry, no seats to count</li>
+              </ul>
+              <a
+                href="https://github.com/nagad814/sathyavathi-public/blob/main/docs/self-hosting.md"
+                class="btn btn-outline mt-auto"
+                >Read the guide</a
+              >
+            </li>
+            <li class="card">
+              <h3 class="card-title">Free</h3>
+              <p>
+                <span
+                  class="text-2xl font-bold tracking-tight whitespace-nowrap tabular-nums sm:text-4xl"
+                  >US$ 0</span
+                >
+                <span class="text-sm text-muted-foreground">/month</span>
+              </p>
+              <p class="card-text">Hosted by us. No card, no setup.</p>
+              <ul class="checks mb-6">
+                <li>Unlimited people and projects</li>
+                <li>Every feature</li>
+                <li>2 GB of attachments, 25&nbsp;MB per file</li>
+                <li>HTTPS included</li>
+              </ul>
+              <a href="/login" class="btn btn-primary mt-auto">Sign in</a>
+            </li>
+            <li class="card">
+              <h3 class="card-title">Team</h3>
+              <div
+                class="segmented"
+                role="group"
+                aria-label="Billing period"
+                data-billing
+                hidden
+              >
+                <button type="button" aria-pressed="true" value="monthly">
+                  Monthly
+                </button>
+                <button type="button" aria-pressed="false" value="yearly">
+                  Yearly
+                </button>
+              </div>
+              <p data-period="monthly">
+                <span
+                  class="text-2xl font-bold tracking-tight whitespace-nowrap tabular-nums sm:text-4xl"
+                  >US$ 19</span
+                >
+                <span class="text-sm text-muted-foreground"
+                  >/month per workspace</span
+                >
+              </p>
+              <p data-period="yearly" hidden>
+                <span
+                  class="text-2xl font-bold tracking-tight whitespace-nowrap tabular-nums sm:text-4xl"
+                  >US$ 190</span
+                >
+                <span class="text-sm text-muted-foreground"
+                  >/year per workspace</span
+                >
+                <span class="block text-sm font-medium text-primary"
+                  >two months free</span
+                >
+              </p>
+              <p class="card-text">
+                Everything in Free, with more room and help.
+              </p>
+              <ul class="checks mb-6">
+                <li>100 GB of attachments</li>
+                <li>E-mail support</li>
+                <li>Downloadable backups</li>
+              </ul>
+              <a href="/login" class="btn btn-outline mt-auto">Start free</a>
+              <p class="text-sm text-muted-foreground">
+                Team billing is not live yet. Start on Free today.
+              </p>
+            </li>
+            <li class="card">
+              <h3 class="card-title">Enterprise</h3>
+              <p>
+                <span
+                  class="text-2xl font-bold tracking-tight whitespace-nowrap tabular-nums sm:text-4xl"
+                  >Custom</span
+                >
+              </p>
+              <p class="card-text">
+                What your IT requires, hosted by us or on your servers.
+              </p>
+              <ul class="checks mb-6">
+                <li>Single sign-on (SAML) and SCIM</li>
+                <li>Audit log and an SLA</li>
+                <li>Data residency and white-label</li>
+                <li>Dedicated support</li>
+              </ul>
+              <a
+                href="mailto:%VITE_PRIVACY_EMAIL%"
+                class="btn btn-outline mt-auto"
+                >Talk to us</a
+              >
+              <p class="text-sm text-muted-foreground">
+                Not built yet. Tell us what your company needs.
+              </p>
+            </li>
+          </ul>
+          <p class="mt-8 text-center text-muted-foreground">
+            Every plan has every feature. Companies pay for scale and for what
+            their IT requires.
+          </p>
+          <p class="mt-2 text-center text-sm text-muted-foreground">
+            Billing and storage limits are not live yet: until they are, every
+            hosted account is unrestricted.
+          </p>
+        </div>
+      </section>
+
+      <section
+        id="your-data"
+        aria-labelledby="data-title"
+        class="container-page py-20 sm:py-28"
+      >
+        <p class="eyebrow text-center">Privacy</p>
+        <h2 id="data-title" class="section-title text-center">
+          Your data is yours
+        </h2>
+        <p class="section-lead mx-auto text-center">
+          Sathyavathi tracks your team's work, not you.
+          <span data-legal
+            >The
+            <a href="/privacy" class="text-primary underline">privacy policy</a>
+            says it in plain words.</span
+          >
+        </p>
+        <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <li class="card">
+            <h3 class="card-title">Never sold</h3>
+            <p class="card-text">
+              Your data is not sold, rented or shared, and there are no ads.
+            </p>
+          </li>
+          <li class="card">
+            <h3 class="card-title">No tracking</h3>
+            <p class="card-text">
+              No analytics, no third-party scripts, one session cookie.
+            </p>
+          </li>
+          <li class="card">
+            <h3 class="card-title">Your rights, one click away</h3>
+            <p class="card-text">
+              Export everything or delete your account from the account page, as
+              the LGPD and the GDPR provide.
+            </p>
+          </li>
+          <li class="card">
+            <h3 class="card-title">Or keep it at home</h3>
+            <p class="card-text">
+              Self-host Sathyavathi and your data never leaves your own server.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section
+        id="faq"
+        aria-labelledby="faq-title"
+        class="container-page py-20 sm:py-28"
+      >
+        <h2 id="faq-title" class="section-title text-center">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Is Sathyavathi free?</summary>
+            <p>
+              Yes. Self-hosting is free forever: every feature, under the
+              AGPL-3.0, with no limit on people or projects. The hosted Free
+              plan has no people or project limits either, and 2 GB of
+              attachments. Team adds 100 GB, e-mail support and backups for US$
+              19 a month per workspace, once billing opens.
+            </p>
+          </details>
+          <details>
+            <summary>Can I host it myself?</summary>
+            <p>
+              Yes, that is what it is built for.
+              <code>docker compose up -d</code> starts the server and PostgreSQL
+              on one machine. For a team, put HTTPS in front with a reverse
+              proxy; the
+              <a
+                href="https://github.com/nagad814/sathyavathi-public/blob/main/docs/self-hosting.md"
+                >self-hosting guide</a
+              >
+              covers it, plus a hosted platform.
+            </p>
+          </details>
+          <details>
+            <summary>How do I move my work over?</summary>
+            <p>
+              Export your issues as CSV from your current tracker and upload the
+              file in a project under Settings → Import issues. You check how
+              statuses, people, sprints and types map before anything is
+              written. Importing the same file twice creates no duplicates.
+            </p>
+          </details>
+          <details>
+            <summary>Is my data safe?</summary>
+            <p>
+              When you self-host, your data stays in your own PostgreSQL
+              database. Passwords are hashed with Argon2id, sessions use an
+              HttpOnly, Secure cookie, and API tokens can be revoked at any
+              time. Back up the database volume on a schedule; security reports
+              go through the process in SECURITY.md.
+            </p>
+          </details>
+          <details>
+            <summary>Who owns my data?</summary>
+            <p>
+              You do. It is never sold or shared, and there is no tracking or
+              analytics. From your account page you can download everything as
+              JSON or delete your account, the rights the LGPD and the GDPR give
+              you.
+              <span data-legal
+                >The <a href="/privacy">privacy policy</a> has the
+                details.</span
+              >
+            </p>
+          </details>
+          <details>
+            <summary>Is Sathyavathi legal to use at my company?</summary>
+            <p>
+              Sathyavathi is open source under the AGPL-3.0, which allows
+              commercial use. The hosted instance follows Brazil's LGPD and
+              Marco Civil da Internet and, where it applies, the GDPR.
+              <span data-legal
+                >Read the <a href="/terms">Terms of Use</a> and the
+                <a href="/privacy">Privacy Policy</a>, or self-host it to keep
+                everything under your own policies.</span
+              >
+            </p>
+          </details>
+          <details>
+            <summary>Can AI agents work with it?</summary>
+            <p>
+              Yes. <code>santi mcp</code> is an MCP server with 38 tools
+              covering projects, boards, backlog, issues, comments and sprints.
+              An agent acts with the API token you give it and sees exactly what
+              that token's user sees.
+            </p>
+          </details>
+          <details>
+            <summary>What is on the roadmap?</summary>
+            <p>
+              Organizations, an issue history and sign-in with Google are next.
+              Follow the project on GitHub to see what lands and to suggest what
+              should come after.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="cta-title"
+        class="container-page pb-20 sm:pb-28"
+      >
+        <div class="cta">
+          <img
+            src="/brand/mark.svg"
+            alt=""
+            width="48"
+            height="48"
+            class="mx-auto size-12"
+            loading="lazy"
+          />
+          <h2 id="cta-title" class="section-title text-center">
+            Start your next sprint on Sathyavathi.
+          </h2>
+          <p class="section-lead mx-auto text-center">
+            Create an account and set up your first board in minutes, or
+            self-host it tonight.
+          </p>
+          <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <a href="/login" class="btn btn-primary btn-lg">Sign in</a>
+            <a href="#self-host" class="btn btn-outline btn-lg">Self-host it</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t">
+      <div
+        class="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4"
+      >
+        <div>
+          <a href="/about" class="lockup" aria-label="Sathyavathi home">
+            <img src="/brand/mark.svg" alt="" width="28" height="28" />
+            <span>Sathyavathi</span>
+          </a>
+          <p class="mt-3 max-w-xs text-sm text-muted-foreground">
+            Free, open-source agile boards, backlog and sprints.
+          </p>
+        </div>
+        <nav aria-labelledby="footer-product">
+          <h2 id="footer-product" class="footer-title">Product</h2>
+          <ul class="footer-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#ai">AI</a></li>
+            <li><a href="#self-host">Self-host</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="/docs/">API docs</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-project">
+          <h2 id="footer-project" class="footer-title">Project</h2>
+          <ul class="footer-links">
+            <li>
+              <a href="https://github.com/nagad814/sathyavathi-public">GitHub</a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/nagad814/sathyavathi-public/blob/main/CHANGELOG.md"
+                >Changelog</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/nagad814/sathyavathi-public/blob/main/SECURITY.md"
+                >Security</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/nagad814/sathyavathi-public/blob/main/CONTRIBUTING.md"
+                >Contributing</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-account">
+          <h2 id="footer-account" class="footer-title">Account</h2>
+          <ul class="footer-links">
+            <li><a href="/login">Sign in</a></li>
+            <li><a href="/login">Create account</a></li>
+            <li data-legal><a href="/privacy">Privacy Policy</a></li>
+            <li data-legal><a href="/terms">Terms of Use</a></li>
+            <li>
+              <a
+                href="https://github.com/nagad814/sathyavathi-public/issues/new/choose"
+                >Send feedback</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom container-page">
+        <p>
+          Sathyavathi is open source under the
+          <a href="https://github.com/nagad814/sathyavathi-public/blob/main/LICENSE"
+            >AGPL-3.0</a
+          >.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

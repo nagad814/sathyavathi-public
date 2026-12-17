@@ -1,0 +1,107 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT p.key AS \"project_key!\", m.kind AS \"kind: MemoryKind\", m.text AS \"text!\",\n                  p.key || '-' || i.number AS \"issue_key?\", m.pinned AS \"pinned!\", m.retired_at,\n                  m.created_at AS \"created_at!\", m.updated_at AS \"updated_at!\"\n           FROM memory m\n           JOIN project p ON p.id = m.project_id\n           LEFT JOIN issue i ON i.id = m.issue_id AND i.project_id = m.project_id\n           WHERE m.author_id = $1 AND m.scope = 'private'\n           ORDER BY m.project_id, m.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "project_key!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "project",
+            "name": "key"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: MemoryKind",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "text!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "text"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "issue_key?",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "pinned!",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "pinned"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "retired_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "retired_at"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "created_at!",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "updated_at!",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "updated_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "df0e3d005ef4d28691f110aeb4670c6c11261c427abd8035df3df26a7dae6bf6"
+}

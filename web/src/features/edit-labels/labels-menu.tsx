@@ -1,0 +1,117 @@
+import { type ReactNode, useRef, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { Check, Plus } from 'lucide-react'
+import { labelsQuery } from '@/entities/issue/board-query'
+import { LabelChip } from '@/entities/issue/label-chip'
+import { cn } from '@/shared/lib/utils'
+import {
+  Command,
+  CommandEmpty,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from '@/shared/ui/command'
+import { Popover, PopoverContent, PopoverTrigger } from '@/shared/ui/popover'
+import { hasLabel, labelProblem, orderedLabels } from './labels'
+
+type LabelsMenuProps = {
+  projectKey: string
+  value: string[]
+  onAdd: (label: string) => void
+  onRemove: (label: string) => void
+  trigger: ReactNode
+  className: string
+  id?: string
+}
+
+/** The "Add label" popover: search, pick or create; Backspace in the empty search drops the last label. */
+export const LabelsMenu = ({
+  projectKey,
+  value,
+  onAdd,
+  onRemove,
+  trigger,
+  className,
+  id,
+}: LabelsMenuProps) => {
+  const { data: projectLabels = [] } = useQuery(labelsQuery(projectKey))
+  const [search, setSearch] = useState('')
+  const input = useRef<HTMLInputElement>(null)
+  const text = search.trim()
+  const shown = orderedLabels(value, projectLabels).filter((label) =>
+    label.toLowerCase().includes(text.toLowerCase())
+  )
+  const problem = labelProblem(text)
+  const creatable = text !== '' && !problem && !hasLabel(shown, text)
+  // The SDK's command moves focus onto the item it ran; this picker goes on taking labels.
+  const add = (label: string) => {
+    setSearch('')
+    input.current?.focus()
+    onAdd(label)
+  }
+
+  return (
+    <Popover onOpenChange={() => setSearch('')}>
+      <PopoverTrigger
+        render={<button type='button' aria-haspopup='listbox' />}
+        id={id}
+        aria-label='Add label'
+        className={className}
+      >
+        {trigger}
+      </PopoverTrigger>
+      <PopoverContent
+        align='start'
+        collisionPadding={16}
+        className='w-72 max-w-[calc(100vw-2rem)] p-0'
+      >
+        <Command filter={false} query={search} onQueryChange={setSearch}>
+          <CommandInput
+            ref={input}
+            aria-label='Search labels'
+            placeholder='Search or create'
+            className='text-base md:text-sm'
+            onKeyDown={(event) => {
+              const last = value.at(-1)
+              if (event.key === 'Backspace' && search === '' && last)
+                onRemove(last)
+            }}
+          />
+          {problem && (
+            <p className='px-3 pt-2 text-sm text-destructive'>{problem}</p>
+          )}
+          {!problem && <CommandEmpty>No labels match.</CommandEmpty>}
+          <CommandList>
+            {shown.map((label) => (
+              <CommandItem
+                key={label}
+                value={label}
+                onSelect={() => add(label)}
+                className='min-h-11 md:min-h-8'
+              >
+                <Check
+                  aria-hidden='true'
+                  className={cn(!hasLabel(value, label) && 'invisible')}
+                />
+                <LabelChip name={label} />
+                {hasLabel(value, label) && (
+                  <span className='sr-only'> (added)</span>
+                )}
+              </CommandItem>
+            ))}
+            {creatable && (
+              <CommandItem
+                value={`Create label ${text}`}
+                onSelect={() => add(text)}
+                className='min-h-11 md:min-h-8'
+              >
+                <Plus aria-hidden='true' />
+                <span className='truncate'>Create label {text}</span>
+              </CommandItem>
+            )}
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  )
+}

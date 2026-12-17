@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT i.id, i.project_id, i.role AS \"role: MemberRole\"\n           FROM invite i\n           JOIN project p ON p.id = i.project_id\n           WHERE p.archived_at IS NULL AND p.trashed_at IS NULL\n             AND i.token_hash = $1 AND i.used_at IS NULL AND i.expires_at > clock_timestamp()\n           FOR UPDATE OF i",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "invite",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "project_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "invite",
+            "name": "project_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "role: MemberRole",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "invite",
+            "name": "role"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Bytea"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "3342a1f12ffb356d58dc02e0f3e8fc9beb666c8571de55bc912aae6193a60710"
+}

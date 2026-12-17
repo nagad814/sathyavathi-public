@@ -1,0 +1,44 @@
+[package]
+name = "santi-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+default-run = "santi-server"
+repository.workspace = true
+
+[dependencies]
+santi-types = { workspace = true, features = ["sqlx"] }
+axum.workspace = true
+axum-extra.workspace = true
+tokio.workspace = true
+sqlx.workspace = true
+chrono.workspace = true
+chrono-tz.workspace = true
+utoipa.workspace = true
+utoipa-axum.workspace = true
+utoipa-swagger-ui.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+argon2.workspace = true
+sha2.workspace = true
+getrandom.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_path_to_error.workspace = true
+flate2.workspace = true
+object_store.workspace = true
+futures-util.workspace = true
+uuid.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+sentry.workspace = true
+reqwest.workspace = true
+
+[dev-dependencies]
+http-body-util.workspace = true
+log.workspace = true
+sentry = { workspace = true, features = ["test"] }
+
+[lints]
+workspace = true

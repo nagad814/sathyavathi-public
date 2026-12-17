@@ -1,0 +1,177 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH pick AS (\n               (SELECT 0 AS section, m.id, NULL::boolean AS own, NULL::boolean AS hit,\n                       NULL::integer AS len\n                  FROM memory m\n                 WHERE m.project_id = $1 AND (m.scope = 'project' OR m.author_id = $2)\n                   AND m.pinned AND m.retired_at IS NULL\n                 ORDER BY m.id DESC LIMIT $3)\n               UNION ALL\n               (SELECT 1, m.id, m.issue_id = $4 AS own, NULL::boolean AS hit, NULL::integer AS len\n                  FROM memory m\n                 WHERE $4::bigint IS NOT NULL\n                   AND m.project_id = $1 AND (m.scope = 'project' OR m.author_id = $2)\n                   AND m.retired_at IS NULL AND NOT m.pinned\n                   AND (m.issue_id = $4 OR m.issue_id IN (\n                         SELECT CASE WHEN l.source_id = $4 THEN l.target_id ELSE l.source_id END\n                           FROM issue_link l WHERE l.source_id = $4 OR l.target_id = $4))\n                 ORDER BY own DESC, m.id DESC LIMIT $3)\n               UNION ALL\n               (SELECT 2, m.id, NULL::boolean AS own, NULL::boolean AS hit, NULL::integer AS len\n                  FROM memory m\n                 WHERE $5::text IS NULL\n                   AND m.project_id = $1 AND (m.scope = 'project' OR m.author_id = $2)\n                   AND m.retired_at IS NULL AND NOT m.pinned\n                 ORDER BY m.id DESC LIMIT $3)\n               UNION ALL\n               (SELECT 3, m.id, NULL::boolean AS own, m.text ILIKE $9 AS hit,\n                       char_length(m.text) AS len\n                  FROM memory m\n                 WHERE $5::text IS NOT NULL\n                   AND m.project_id = $1 AND (m.scope = 'project' OR m.author_id = $2)\n                   AND m.retired_at IS NULL AND NOT m.pinned\n                   AND ($5::text IS NULL OR m.text ILIKE $5)\n                   AND ($6::text IS NULL OR m.text ILIKE $6)\n                   AND ($7::text IS NULL OR m.text ILIKE $7)\n                   AND ($8::text IS NULL OR m.text ILIKE $8)\n                 ORDER BY hit DESC NULLS LAST, len, m.id DESC LIMIT $3)\n            )\n            SELECT m.id AS \"id!\", m.kind AS \"kind: MemoryKind\", m.scope AS \"scope: MemoryScope\",\n                   m.text AS \"text!\", p.key || '-' || i.number AS \"issue_key?\",\n                   i.summary AS \"issue_summary?\", m.pinned AS \"pinned!\",\n                   m.author_id AS \"author_id!\", a.display_name AS \"author_name!\",\n                   m.created_at AS \"created_at!\", m.updated_at AS \"updated_at!\",\n                   m.retired_at AS \"retired_at?\", pick.section AS \"section!\", pick.own AS \"own?\"\n            FROM pick\n            JOIN memory m ON m.id = pick.id\n            JOIN app_user a ON a.id = m.author_id\n            LEFT JOIN issue i ON i.id = m.issue_id AND i.project_id = m.project_id\n            LEFT JOIN project p ON p.id = i.project_id\n            ORDER BY pick.section, pick.own DESC NULLS LAST, pick.hit DESC NULLS LAST, pick.len,\n                     m.id DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: MemoryKind",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "scope: MemoryScope",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "scope"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "text!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "text"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "issue_key?",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "issue_summary?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "issue",
+            "name": "summary"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "pinned!",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "pinned"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "author_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "author_id"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "author_name!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "app_user",
+            "name": "display_name"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "created_at!",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "updated_at!",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "updated_at"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "retired_at?",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "retired_at"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "section!",
+        "type_info": "Int4",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 13,
+        "name": "own?",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      null,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      null,
+      null
+    ]
+  },
+  "hash": "4761a7aec28d29cc5ab1f49bff90ee5381693d5d7dbcee0d0acf229c9bf93cda"
+}

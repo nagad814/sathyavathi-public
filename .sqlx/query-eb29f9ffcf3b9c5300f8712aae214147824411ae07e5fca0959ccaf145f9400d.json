@@ -1,0 +1,167 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT m.id AS \"id!\", m.kind AS \"kind: MemoryKind\", m.scope AS \"scope: MemoryScope\",\n                  m.text AS \"text!\", p.key || '-' || i.number AS \"issue_key?\",\n                  i.summary AS \"issue_summary?\", m.pinned AS \"pinned!\", m.author_id AS \"author_id!\",\n                  a.display_name AS \"author_name!\", m.created_at AS \"created_at!\",\n                  m.updated_at AS \"updated_at!\", m.retired_at AS \"retired_at?\"\n           FROM memory m\n           JOIN app_user a ON a.id = m.author_id\n           LEFT JOIN issue i ON i.id = m.issue_id AND i.project_id = m.project_id\n           LEFT JOIN project p ON p.id = i.project_id\n           WHERE m.project_id = $1 AND (m.scope = 'project' OR m.author_id = $2)\n             AND ($3::text IS NULL OR m.kind = $3)\n             AND ($4::bigint IS NULL OR i.number = $4)\n             AND ($5::text IS NULL OR m.scope = $5)\n             AND (($6 AND m.retired_at IS NULL) OR ($7 AND m.retired_at IS NOT NULL))\n             AND ($8::text IS NULL OR m.text ILIKE $8)\n             AND ($9::text IS NULL OR m.text ILIKE $9)\n             AND ($10::text IS NULL OR m.text ILIKE $10)\n             AND ($11::text IS NULL OR m.text ILIKE $11)\n           ORDER BY coalesce(m.text ILIKE $12, false) DESC, char_length(m.text), m.id DESC\n           LIMIT $13",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kind: MemoryKind",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "scope: MemoryScope",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "scope"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "text!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "text"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "issue_key?",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "issue_summary?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "issue",
+            "name": "summary"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "pinned!",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "pinned"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "author_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "author_id"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "author_name!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "app_user",
+            "name": "display_name"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "created_at!",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "updated_at!",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "updated_at"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "retired_at?",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "memory",
+            "name": "retired_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text",
+        "Int8",
+        "Text",
+        "Bool",
+        "Bool",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      null,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "eb29f9ffcf3b9c5300f8712aae214147824411ae07e5fca0959ccaf145f9400d"
+}
